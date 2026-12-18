@@ -68,9 +68,9 @@ async function chatHandler(req: Request, res: Response) {
   }
 }
 
-// Azure API Management may forward requests either to "/" or "/api",
-// so handle both paths.
-app.post(["/", "/api"], chatHandler);
+// Azure API Management may forward requests to "/", "/api" or "/backend/api",
+// so handle all of these paths.
+app.post(["/", "/api", "/backend/api"], chatHandler);
 
 app.listen(PORT, () => {
   console.log(`Server started on port ${PORT}`);
