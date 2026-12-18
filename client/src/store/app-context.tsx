@@ -53,7 +53,7 @@ export function AppContextProvider({ children }: PropsAppContextProvider) {
   const [languageLevel, setLanguageLevel] = useState<LevelType>(
     "B2 Upper intermediate"
   );
-  const [GPTModel, setGPTModel] = useState<ModelType>("gpt-3.5-turbo");
+  const [GPTModel, setGPTModel] = useState<ModelType>("gpt-4o-mini");
   const [typing, setTyping] = useState<boolean>(false);
   const [dialogueWithGpt, setDialogueWithGpt] = useState<DialogueElementType[]>(
     []

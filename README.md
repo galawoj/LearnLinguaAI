@@ -61,7 +61,14 @@ To run this project, enter the webside <b>https://galawoj.github.io/LearnLinguaA
 git clone https://github.com/galawoj/LearnLinguaAI.git
 ```
 
-### Starting Backand
+### Starting Backend
+
+Create `server/.env` (see `server/.env.example`):
+
+```
+API_KEY=sk-your-openai-api-key
+PORT=3000
+```
 
 ```
 $ cd ../LearnLinguaAI/server
@@ -76,3 +83,16 @@ $ cd ../LearnLinguaAI/client
 $ npm install
 $ npm run dev
 ```
+
+In development the frontend sends requests to `/api`, which Vite proxies to `http://localhost:3000`.
+
+### Production build
+
+The production backend URL is set in `client/.env.production` (`VITE_API_URL`).
+
+```
+$ cd client
+$ npm run build
+```
+
+Upload the contents of `client/dist` to the `LearnLinguaAI_build` repository (GitHub Pages).

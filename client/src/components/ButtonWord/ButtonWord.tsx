@@ -51,7 +51,7 @@ export default function ButtonWord({ word, id }: propsType) {
     model: GPTModel,
     messages: [
       {
-        content: "your response is only ONE world in polish language",
+        content: "your response is only ONE word in polish language",
         role: "system",
       },
       {
@@ -63,16 +63,18 @@ export default function ButtonWord({ word, id }: propsType) {
 
   async function buttonHandler() {
     if (!textTranslated) {
-      const data = await fetchGptResponse(apiRequestBody);
-      setNumberOfTokens(() => {
-        return {
-          input: data.usage.prompt_tokens || 0,
-          output: data.usage.completion_tokens || 0,
-        };
-      });
-      const contentGPT: string = data.choices?.[0]?.message?.content || "";
-      setTextTranslated(contentGPT);
-      setButtonText(contentGPT);
+      try {
+        const data = await fetchGptResponse(apiRequestBody);
+        setNumberOfTokens({
+          input: data.usage?.prompt_tokens || 0,
+          output: data.usage?.completion_tokens || 0,
+        });
+        const contentGPT: string = data.choices?.[0]?.message?.content || "";
+        setTextTranslated(contentGPT);
+        setButtonText(contentGPT);
+      } catch (error) {
+        console.error("Error translating word:", error);
+      }
     } else if (textTranslated === buttonText) {
       setButtonText(word);
     } else {

@@ -37,8 +37,8 @@ export async function processDialogueGpt({
     const data = await fetchGptResponse(apiRequestBody);
     setNumberOfTokens(() => {
       return {
-        input: data.usage.prompt_tokens || 0,
-        output: data.usage.completion_tokens || 0,
+        input: data.usage?.prompt_tokens || 0,
+        output: data.usage?.completion_tokens || 0,
       };
     });
 

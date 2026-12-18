@@ -5,11 +5,11 @@ export default function randomElementsFromArray<T>(
   if (array.length <= numberOfRandEl) {
     return array;
   } else {
-    let duplicateArray = [...array];
-    let randArray: T[] = [];
+    const duplicateArray = [...array];
+    const randArray: T[] = [];
 
     for (let i = 0; i < numberOfRandEl; i++) {
-      let randIndex = Math.floor(Math.random() * duplicateArray.length);
+      const randIndex = Math.floor(Math.random() * duplicateArray.length);
       randArray.push(duplicateArray[randIndex]);
       duplicateArray.splice(randIndex, 1);
     }

@@ -1,6 +1,10 @@
 import { type TokenPriceType } from "../types/TokenPriceType"
 
-export const tokensPrice:TokenPriceType[] = [{modelType:'gpt-4o', input:5,output: 15},{modelType:'gpt-4-turbo', input:10,output: 30},{modelType:'gpt-3.5-turbo', input:0.5,output: 1.5}]
+export const tokensPrice: TokenPriceType[] = [
+  { modelType: "gpt-4o-mini", input: 0.15, output: 0.6 },
+  { modelType: "gpt-4o", input: 2.5, output: 10 },
+  { modelType: "gpt-4-turbo", input: 10, output: 30 },
+];
 
 // Here are some helpful rules of thumb for understanding tokens in terms of lengths:
 // 1 token ~= 4 chars in English

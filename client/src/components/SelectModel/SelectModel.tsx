@@ -9,7 +9,7 @@ import { useAppContext } from "../../store/app-context";
 export default function SelectModel() {
   const { setGPTModel: onChangeModel } = useAppContext();
 
-  const [model, setModel] = React.useState("gpt-3.5-turbo");
+  const [model, setModel] = React.useState("gpt-4o-mini");
 
   const handleChange = (event: SelectChangeEvent) => {
     const eventValue = event.target.value as ModelType;
@@ -31,9 +31,9 @@ export default function SelectModel() {
           backgroundColor: "rgba(255,255,255,0.07)",
         }}
       >
-        <MenuItem value={"gpt-4o"}>GPT-4o New</MenuItem>
+        <MenuItem value={"gpt-4o-mini"}>GPT-4o mini</MenuItem>
+        <MenuItem value={"gpt-4o"}>GPT-4o</MenuItem>
         <MenuItem value={"gpt-4-turbo"}>GPT-4 Turbo</MenuItem>
-        <MenuItem value={"gpt-3.5-turbo"}>GPT-3.5 Turbo</MenuItem>
       </Select>
     </FormControl>
   );
