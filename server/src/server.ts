@@ -1,36 +1,77 @@
-import express, {Express,Request,Response} from "express"
-import dotenv from "dotenv"
+import express, { Express, Request, Response } from "express";
+import dotenv from "dotenv";
 import axios from "axios";
 
 dotenv.config();
 
-const app:Express = express()
-const PORT = process.env.PORT
+const app: Express = express();
+const PORT = process.env.PORT || 3000;
 const API_KEY = process.env.API_KEY;
 
-app.get('/', (req: Request, res: Response) => {
-    res.send('Hello World!');
-  });
+// Models the frontend is allowed to use (protects the API key from abuse).
+const ALLOWED_MODELS = ["gpt-4o-mini", "gpt-4o", "gpt-4-turbo"];
+const MAX_MESSAGES = 50;
 
-app.post('/api', async (req: Request, res: Response) => {
-   
-    
-    try {
-      const response = await axios.post('https://api.openai.com/v1/chat/completions', req, {
+if (!API_KEY) {
+  console.warn("WARNING: API_KEY environment variable is not set!");
+}
+
+// Parse JSON request bodies (without this req.body is undefined).
+app.use(express.json({ limit: "100kb" }));
+
+app.get("/", (_req: Request, res: Response) => {
+  res.send("LearnLinguaAI backend is running");
+});
+
+async function chatHandler(req: Request, res: Response) {
+  const { model, messages } = req.body ?? {};
+
+  if (!ALLOWED_MODELS.includes(model)) {
+    res.status(400).json({ error: `Model not allowed: ${model}` });
+    return;
+  }
+  if (
+    !Array.isArray(messages) ||
+    messages.length === 0 ||
+    messages.length > MAX_MESSAGES
+  ) {
+    res.status(400).json({ error: "Invalid 'messages' field" });
+    return;
+  }
+  if (!API_KEY) {
+    res.status(500).json({ error: "Server is missing API_KEY" });
+    return;
+  }
+
+  try {
+    // Forward only the request BODY (model + messages) to OpenAI.
+    const response = await axios.post(
+      "https://api.openai.com/v1/chat/completions",
+      { model, messages },
+      {
         headers: {
           Authorization: `Bearer ${API_KEY}`,
-
-          'Content-Type': 'application/json',
+          "Content-Type": "application/json",
         },
-      });
-      res.json(response.data);
-    } catch (error) {
-      
-      console.error('Error fetching data from OpenAI API:', error);
-      res.status(500).send('Error fetching data from OpenAI API:'+error);
+        timeout: 60000,
+      }
+    );
+    res.json(response.data);
+  } catch (error) {
+    if (axios.isAxiosError(error) && error.response) {
+      console.error("OpenAI API error:", error.response.status, error.response.data);
+      res.status(error.response.status).json(error.response.data);
+    } else {
+      console.error("Error fetching data from OpenAI API:", error);
+      res.status(502).json({ error: "Error fetching data from OpenAI API" });
     }
-  });
+  }
+}
 
+// Azure API Management may forward requests either to "/" or "/api",
+// so handle both paths.
+app.post(["/", "/api"], chatHandler);
 
-
-app.listen(PORT, ()=>{console.log(`my server started on server ${PORT}`)})
+app.listen(PORT, () => {
+  console.log(`Server started on port ${PORT}`);
+});
